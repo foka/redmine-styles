@@ -161,3 +161,8 @@ blockquote {
 .issue .journal .wiki img:not(:hover) {
   transition-delay: 0s !important;
 }
+
+.vz-kpis-my {
+  display: none;
+}
+
