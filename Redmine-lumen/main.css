@@ -1,0 +1,163 @@
+/* Main layout */
+:root {
+  --rm-topbar-h: 30px !important;
+}
+
+nav.top-menu {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+#header,
+#main-menu {
+  position: static;
+}
+
+#sticky-issue-header {
+  display: none;
+}
+
+#sidebar-switch-panel {
+  inset-block-start: var(--rm-topbar-h);
+}
+
+button.dark-mode-toggle {
+  display: none;
+}
+
+
+#header {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+#header>h1 {
+  order: 1;
+}
+
+#header>#main-menu {
+  order: 2;
+}
+
+#header>#quick-search {
+  order: 3;
+  margin-left: auto;
+}
+
+body.has-main-menu {
+  --rm-header-h: 60px;
+}
+
+body.has-main-menu #header {
+  padding-block-end: unset;
+}
+
+#main-menu .tabs-buttons {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------------- */
+
+#history div.journal.private-notes {
+  --eye-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMiAxMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiLz48cGF0aCBkPSJNMiAxMmMyLjUtNC41IDYtNyAxMC03czcuNSAyLjUgMTAgN2MtMi41IDQuNS02IDctMTAgN3MtNy41LTIuNS0xMC03eiIvPjxwYXRoIGQ9Ik0zIDNsMTggMTgiLz48L2c+PC9zdmc+");
+  --gap: 240px;
+  position: relative;
+    
+  border-inline-start: 3px solid var(--rm-border-2);
+}
+
+#history div.journal.private-notes::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+
+  background-image: var(--eye-icon), var(--eye-icon);
+  background-repeat: repeat;
+  background-size: var(--gap) var(--gap);
+  background-position: 0 0, calc(var(--gap) / 2) calc(var(--gap) / 2);
+}
+
+#history div.journal.private-notes .journal-info::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: -3px;
+  background-color: var(--rm-muted);
+  -webkit-mask: var(--eye-icon) center / 200% no-repeat;
+  mask: var(--eye-icon) center / 200% no-repeat;
+}
+
+.journal-info .badge-private {
+  display: none;
+}
+
+div.issue.details .attributes .attribute .label {
+  font-weight: 400;
+  color: var(--rm-muted);
+}
+
+div.issue.details div.subject h3 {
+  font-weight: 500;
+}
+
+h2,
+h3,
+.current-project,
+.journal-header,
+#content>.contextual>a.icon {
+  font-weight: 400;
+}
+
+
+.block-receiver {
+  border-style: none;
+}
+
+strong {
+  font-weight: 600;
+}
+
+blockquote {
+  border-inline-start: 3px solid var(--rm-border);
+}
+
+
+/* Thumbnails and image dimming in issue descriptions and comments */
+.issue .description .wiki img,
+.issue .attribute .wiki img,
+.journal .wiki img {
+  max-width: 280px !important;
+  max-height: 180px !important;
+  width: auto !important;
+  height: auto !important;
+  border: 1px solid #444 !important;
+  border-radius: 4px;
+  padding: 3px;
+  background: #1a1a1a;
+  cursor: zoom-in;
+
+  /* Dimming + slight sepia */
+  filter: brightness(0.8) sepia(0.2) !important;
+
+  /* Delay before brightening on hover */
+  transition: filter 0.3s ease 0s !important;
+
+}
+
+/* Brighten after hovering */
+.issue .description .wiki img:hover,
+.issue .attribute .wiki img:hover,
+.journal .wiki img:hover {
+  filter: brightness(1) sepia(0) !important;
+}
+
+/* Instant return to dimmed state on mouse leave */
+.issue .description .wiki img:not(:hover),
+.issue .journal .wiki img:not(:hover) {
+  transition-delay: 0s !important;
+}
